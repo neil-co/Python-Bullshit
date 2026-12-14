@@ -69,6 +69,28 @@ def search_product(list_name, list_price, list_stock):
 
     return
 
+def restock_product(list_name, list_price, list_stock):
+    product = input("Enter product name: ")
+
+    product_quantity = len(list_name)
+
+    for i in range(product_quantity):
+        if product == list_name[i]:
+            quantity = int(input("How many items would you like restock? "))
+
+            if quantity <= 0:
+                print("Invalid quantity.")
+            else:
+                list_stock[i] += quantity
+
+                print("\n Restock succesful!")
+                print(f"Product: {list_name[i]}")
+                print(f"Added stock: {quantity}")
+                print(f"Remaining Stock: {list_stock[i]}\n")
+            break
+        else:
+            print("Product not found!\n")
+        return
 
 
 def purchase_product(list_name, list_price, list_stock):
