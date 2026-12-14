@@ -1,6 +1,18 @@
 # Inventory & Shop Management System
 # Neil C. & Peter A.
 
+def view_inventory(list_name, list_price, list_stock):
+    print("====== INVENTORY ======\n")
+
+    product_quantity = len(list_name)
+
+    for i in range(product_quantity):
+        print(f"{list_name[i]} ${list_price[i]} Stock: {list_stock[i]}")
+
+    print(f"Total Products: {product_quantity}\n")
+
+    return
+
 
 def add_product(list_name, list_price, list_stock):
     product_quantity = int(input("How many products: "))
@@ -45,7 +57,10 @@ def main() -> None:
     
     print("\n")
 
-    input_choice = int(input("Choose an option: ")) 
+    input_choice = int(input("Choose an option: "))
+
+    if input_choice == 1:
+        view_inventory(product_name, product_price, product_stock)
 
 
 main()
