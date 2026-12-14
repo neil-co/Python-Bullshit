@@ -33,6 +33,23 @@ def add_product(list_name, list_price, list_stock):
     return list_name, list_price, list_stock
 
 
+def remove_product(list_name, list_price, list_stock):
+    product_name = input("Name of product to remove: ")
+
+    product_quantity = len(list_name)
+
+    for i in range(product_quantity):
+        if product_name == list_name[i]:
+            list_name.pop(i)
+            list_price.pop(i)
+            list_stock.pop(i)
+
+            print(f"Removed {product_name} from inventory.\n")
+       
+
+    return
+
+
 def main() -> None:
     product_name = []
     product_price = []
@@ -42,7 +59,8 @@ def main() -> None:
 
     print("Adding products")
 
-    add_product(product_name, product_price, product_stock) 
+    add_product(product_name, product_price, product_stock)
+
     while True:
 
 
@@ -63,6 +81,13 @@ def main() -> None:
 
         if input_choice == 1:
             view_inventory(product_name, product_price, product_stock)
+
+        elif input_choice == 2:
+            add_product(product_name, product_price, product_stock)
+
+        elif input_choice == 4:
+            remove_product(product_name, product_price, product_stock)
+
         elif input_choice == 8:
             break
 
