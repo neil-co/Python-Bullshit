@@ -1,6 +1,8 @@
 # Inventory & Shop Management System
 # Neil C. & Peter A.
-
+product_name = []
+product_price = []
+product_stock = []
 
 
 def main() -> None:
