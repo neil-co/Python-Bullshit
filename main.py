@@ -43,24 +43,28 @@ def main() -> None:
     print("Adding products")
 
     add_product(product_name, product_price, product_stock) 
+    while True:
 
-    print("========== SHOP MANAGEMENT ==========")
 
-    print("1. View Inventory")
-    print("2. Add Product")
-    print("3. Restock Product")
-    print("4. Remove Product")
-    print("5. Search Product")
-    print("6. Purchase Product")
-    print("7. Shop Statistics")
-    print("8. Exit")
-    
-    print("\n")
+        print("========== SHOP MANAGEMENT ==========")
 
-    input_choice = int(input("Choose an option: "))
+        print("1. View Inventory")
+        print("2. Add Product")
+        print("3. Restock Product")
+        print("4. Remove Product")
+        print("5. Search Product")
+        print("6. Purchase Product")
+        print("7. Shop Statistics")
+        print("8. Exit")
+        
+        print("\n")
 
-    if input_choice == 1:
-        view_inventory(product_name, product_price, product_stock)
+        input_choice = int(input("Choose an option: "))
+
+        if input_choice == 1:
+            view_inventory(product_name, product_price, product_stock)
+        elif input_choice == 8:
+            break
 
 
 main()
