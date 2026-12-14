@@ -1,8 +1,8 @@
 # Inventory & Shop Management System
 # Neil C. & Peter A.
 
-def view_inventory(list_name, list_price, list_stock):
-    print("====== INVENTORY ======\n")
+def view_inventory(list_name, list_price, list_stock): # Neil
+    print("\n====== INVENTORY ======\n")
 
     product_quantity = len(list_name)
 
@@ -14,7 +14,7 @@ def view_inventory(list_name, list_price, list_stock):
     return
 
 
-def add_product(list_name, list_price, list_stock):
+def add_product(list_name, list_price, list_stock): # Peter
     product_quantity = int(input("How many products: "))
 
     for _  in range(product_quantity):
@@ -33,7 +33,7 @@ def add_product(list_name, list_price, list_stock):
     return
 
 
-def remove_product(list_name, list_price, list_stock):
+def remove_product(list_name, list_price, list_stock): # Neil
     product_name = input("Name of product to remove: ")
 
     product_quantity = len(list_name)
@@ -46,11 +46,10 @@ def remove_product(list_name, list_price, list_stock):
 
             print(f"Removed {product_name} from inventory.\n")
        
-
     return
 
 
-def search_product(list_name, list_price, list_stock):
+def search_product(list_name, list_price, list_stock): # Neil
     product_name = input("\nName of product to search: ")
 
     print("\n")
@@ -69,7 +68,8 @@ def search_product(list_name, list_price, list_stock):
 
     return
 
-def restock_product(list_name, list_price, list_stock):
+
+def restock_product(list_name, list_price, list_stock): # Peter
     product = input("Enter product name: ")
 
     product_quantity = len(list_name)
@@ -88,12 +88,14 @@ def restock_product(list_name, list_price, list_stock):
                 print(f"Added stock: {quantity}")
                 print(f"Remaining Stock: {list_stock[i]}\n")
             break
+
         else:
             print("Product not found!\n")
+
         return
 
 
-def purchase_product(list_name, list_price, list_stock):
+def purchase_product(list_name, list_price, list_stock): # Peter
     product = input("Enter product name: ")
 
     product_quantity = len(list_name)
@@ -124,6 +126,33 @@ def purchase_product(list_name, list_price, list_stock):
     return
 
 
+def shop_statistics(list_name, list_price, list_stock): # Neil
+    print("===== Shop Statistics =====")
+
+    inventory_quantity = len(list_name)
+    total_quantity = 0
+    total_revenue = 0
+
+    for i in range(inventory_quantity):
+        total_quantity += list_stock[i]
+    
+    for i in range(inventory_quantity):
+        total_revenue += (list_price[i] * list_stock[i])
+
+    most_expensive = max(list_price)
+    most_expensive_product_index = list_price.index(most_expensive)
+    
+    least_expensive = min(list_price)
+    cheapest_product_index = list_price.index(least_expensive)
+
+    print(f"Total number of products: {inventory_quantity}")
+    print(f"Total quantity of items in stock: {total_quantity}")
+    print(f"Most expensive product: {list_name[most_expensive_product_index]} at ${most_expensive}")
+    print(f"Cheapest product: {list_name[cheapest_product_index]} at ${least_expensive}")
+    print(f"Total potential revenue if all available products are sold: ${total_revenue}\n")
+
+    return
+
 
 def main() -> None:
     product_name = []
@@ -137,7 +166,6 @@ def main() -> None:
     add_product(product_name, product_price, product_stock)
 
     while True:
-
 
         print("========== SHOP MANAGEMENT ==========")
 
@@ -160,14 +188,20 @@ def main() -> None:
         elif input_choice == 2:
             add_product(product_name, product_price, product_stock)
 
-        elif input_choice == 5:
-            search_product(product_name, product_price, product_stock)
+        elif input_choice == 3:
+            restock_product(product_name, product_price, product_stock)
 
         elif input_choice == 4:
             remove_product(product_name, product_price, product_stock)
 
+        elif input_choice == 5:
+            search_product(product_name, product_price, product_stock)
+
         elif input_choice == 6:
             purchase_product(product_name, product_price, product_stock)
+
+        elif input_choice == 7:
+            shop_statistics(product_name, product_price, product_stock)
 
         elif input_choice == 8:
             print("Bye.")
