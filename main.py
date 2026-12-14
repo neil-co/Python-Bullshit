@@ -30,7 +30,7 @@ def add_product(list_name, list_price, list_stock):
 
     print(f"{product_quantity} succesfully added!")
 
-    return list_name, list_price, list_stock
+    return
 
 
 def remove_product(list_name, list_price, list_stock):
@@ -48,6 +48,28 @@ def remove_product(list_name, list_price, list_stock):
        
 
     return
+
+
+def search_product(list_name, list_price, list_stock):
+    product_name = input("\nName of product to search: ")
+
+    print("\n")
+
+    product_quantity = len(list_name)
+
+    for i in range(product_quantity):
+        if product_name == list_name[i]:
+            print(f"Product name: {product_name}")
+            print(f"Product price: {list_price[i]}")
+            print(f"Available stock: {list_stock[i]}\n")
+
+            return
+
+    print("\nProduct not found.\n")
+
+    return
+
+
 
 def purchase_product(list_name, list_price, list_stock):
     product = input("Enter product name: ")
@@ -116,10 +138,17 @@ def main() -> None:
         elif input_choice == 2:
             add_product(product_name, product_price, product_stock)
 
+        elif input_choice == 5:
+            search_product(product_name, product_price, product_stock)
+
         elif input_choice == 4:
             remove_product(product_name, product_price, product_stock)
 
+        elif input_choice == 6:
+            purchase_product(product_name, product_price, product_stock)
+
         elif input_choice == 8:
+            print("Bye.")
             break
 
 
