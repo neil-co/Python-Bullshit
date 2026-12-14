@@ -49,6 +49,37 @@ def remove_product(list_name, list_price, list_stock):
 
     return
 
+def purchase_product(list_name, list_price, list_stock):
+    product = input("Enter product name: ")
+
+    product_quantity = len(list_name)
+
+    for i in range(product_quantity):
+        if product == list_name[i]:
+
+            quantity = int(input("How many would you like to purchase? "))
+
+            if quantity <= 0:
+                print("Invalid purchase quantity.")
+            elif quantity <= list_stock[i]:
+                total_cost = list_price[i] * quantity
+
+                list_stock[i] -= quantity
+
+                print("\n Purchase succesful!")
+                print(f"Product: {list_name[i]}")
+                print(f"Quantity: {quantity}")
+                print(f"Total Cost: ${total_cost}")
+                print(f"Remaining Stock: {list_stock[i]}\n")
+            else:
+                print("Not enough stock available!")
+            break
+        else:
+            print("Product not found! \n")
+
+    return
+
+
 
 def main() -> None:
     product_name = []
